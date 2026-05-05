@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一篇博客文章 - 我的博客</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #111827; }
+        .article-content p { margin-bottom: 1.5rem; line-height: 1.75; }
+        .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; font-style: italic; color: #4b5563; background: #eef2ff; padding: 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 2rem 0; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="text-2xl font-bold text-indigo-600">我的博客</a>
+            <a href="../index.html" class="text-gray-600 hover:text-indigo-600 transition">← 返回首页</a>
+        </div>
+    </nav>
+
+    <!-- 文章内容 -->
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <article class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+            <header class="mb-8 border-b pb-6">
+                <div class="flex gap-2 mb-4">
+                    <span class="bg-indigo-50 text-indigo-600 text-sm px-3 py-1 rounded-full">随笔</span>
+                    <span class="bg-green-50 text-green-600 text-sm px-3 py-1 rounded-full">生活</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">我的第一篇博客文章</h1>
+                <div class="flex items-center text-gray-500 text-sm">
+                    <span>2026-05-05</span>
+                    <span class="mx-2">·</span>
+                    <span>阅读时间 3 分钟</span>
+                </div>
+            </header>
+
+            <div class="article-content text-gray-700 leading-relaxed">
+                <p class="mb-6 text-lg">这是我搭建博客后写的第一篇文章。当我按下发布按钮的那一刻，内心充满了期待和一点点紧张。</p>
+                
+                <h2>为什么选择开始写作</h2>
+                <p>我一直相信，写作是最好的思考方式。当你试图把模糊的想法转化为文字时，你被迫理清思路、组织逻辑。这个过程本身就是一种学习。</p>
+                <p>而且，在这个信息爆炸的时代，拥有一个属于自己的小角落，记录真实的想法和成长轨迹，是一件非常珍贵的事情。</p>
+
+                <h2>关于未来的期待</h2>
+                <p>我希望这个博客能成为我的数字花园。在这里，我可以种下想法的种子，看着它们随着时间生根发芽。也许某天回头看，会发现自己的成长轨迹清晰可见。</p>
+
+                <blockquote>"写作不是为了被记住，而是为了记住自己。"</blockquote>
+
+                <p>接下来，我计划分享更多关于学习、技术和生活的内容。如果你有任何想聊的话题，欢迎随时交流！</p>
+            </div>
+
+            <footer class="mt-12 pt-6 border-t">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400 cursor-not-allowed">← 已经是第一篇</span>
+                    <a href="post-2.html" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition">
+                        下一篇：Vibe Coding 初体验
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="mt-6 text-center">
+                    <a href="../index.html" class="text-gray-500 hover:text-indigo-600 transition text-sm">← 返回文章列表</a>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p> 2026 我的个人博客. 用 ❤️ 和 Vibe Coding 构建.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

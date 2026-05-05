@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - 我的博客</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #111827; }
+        .article-content p { margin-bottom: 1.5rem; line-height: 1.75; }
+        .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; font-style: italic; color: #4b5563; background: #eef2ff; padding: 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 2rem 0; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-indigo-600">我的博客</a>
+            <a href="index.html" class="text-gray-600 hover:text-indigo-600 transition">← 返回首页</a>
+        </div>
+    </nav>
+
+    <!-- 文章内容 -->
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <article class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+            
+            <!-- 文章头部 -->
+            <header class="mb-8 border-b pb-6">
+                <div id="article-tags" class="flex gap-2 mb-4"></div>
+                <h1 id="article-title" class="text-3xl md:text-4xl font-bold mb-4 text-gray-900"></h1>
+                <div class="flex items-center text-gray-500 text-sm">
+                    <span id="article-date"></span>
+                    <span class="mx-2">·</span>
+                    <span>阅读时间 <span id="read-time"></span> 分钟</span>
+                </div>
+            </header>
+
+            <!-- 正文内容 -->
+            <div id="article-body" class="article-content text-gray-700 leading-relaxed"></div>
+
+            <!-- 文章底部导航 -->
+            <footer class="mt-12 pt-6 border-t">
+                <div class="flex justify-between items-center" id="nav-buttons">
+                    <!-- 由 JS 填充 -->
+                </div>
+                <div class="mt-6 text-center">
+                    <a href="index.html" class="text-gray-500 hover:text-indigo-600 transition text-sm">← 返回文章列表</a>
+                </div>
+            </footer>
+
+        </article>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p> 2026 我的个人博客. 用 ❤️ 和 Vibe Coding 构建.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 获取 URL 参数中的文章 ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = parseInt(urlParams.get('id'));
+
+        // 获取所有文章
+        function getArticles() {
+            const saved = localStorage.getItem('blogArticles');
+            let articles = saved ? JSON.parse(saved) : [];
+            
+            // 默认文章（首次访问）
+            if (articles.length === 0) {
+                articles = [
+                    {
+                        id: 1,
+                        title: "我的第一篇博客文章",
+                        date: "2026-05-05",
+                        summary: "这是我搭建博客后写的第一篇文章。",
+                        tags: ["随笔", "生活"],
+                        tagColors: ["indigo", "green"],
+                        content: `这是我搭建博客后写的第一篇文章。记录了我为什么选择开始写作，以及我对未来的期待。
+
+## 为什么选择开始写作
+
+我一直相信，写作是最好的思考方式。当你试图把模糊的想法转化为文字时，你被迫理清思路、组织逻辑。
+
+而且，在这个信息爆炸的时代，拥有一个属于自己的小角落，记录真实的想法和成长轨迹，是一件非常珍贵的事情。
+
+## 关于未来的期待
+
+我希望这个博客能成为我的数字花园。在这里，我可以种下想法的种子，看着它们随着时间生根发芽。
+
+> "写作不是为了被记住，而是为了记住自己。"
+
+接下来，我计划分享更多关于学习、技术和生活的内容。`
+                    },
+                    {
+                        id: 2,
+                        title: "Vibe Coding 初体验",
+                        date: "2026-05-05",
+                        summary: "不需要精通编程，只需要描述想法。",
+                        tags: ["技术", "编程"],
+                        tagColors: ["purple", "indigo"],
+                        content: `今天是我第一次尝试 Vibe Coding。说实话，在开始前我完全没有信心。
+
+## 什么是 Vibe Coding？
+
+Vibe Coding（氛围编程）是一种全新的编程方式。核心理念是：你不需要精通代码，只需要清晰描述你想要什么，AI 就会帮你实现。
+
+## 我的第一次尝试
+
+我打开了一个文本编辑器，对着 AI 说："我想做一个个人博客网页"。然后 AI 给了我一段代码。
+
+> "最好的工具是让你忘记工具本身的存在，只专注于创造。"
+
+## 给新手的建议
+
+- 不要害怕描述不清楚，AI 会引导你
+- 从简单的想法开始，逐步增加功能
+- 保存好每次的代码，改坏了可以回退
+- 多尝试，多犯错，这是最好的学习方式`
+                    },
+                    {
+                        id: 3,
+                        title: "如何保持学习动力",
+                        date: "2026-05-05",
+                        summary: "学习是一场马拉松，不是短跑。",
+                        tags: ["学习方法"],
+                        tagColors: ["orange"],
+                        content: `学习是一场马拉松，不是短跑。
+
+## 1. 降低启动门槛
+
+告诉自己：我只学 5 分钟。通常一旦开始了，就会继续下去。
+
+## 2. 建立可见的进度
+
+我们的大脑喜欢看到进步。用打卡 App 记录每天的学习。
+
+> "不要高估一天能做的事，也不要低估一年能做的事。"
+
+## 3. 找到学习的意义
+
+外在压力能推动你一时，但内在动力才能支撑你走很远。
+
+## 4. 允许自己休息
+
+休息不是懒惰，而是充电。
+
+## 5. 加入一个圈子
+
+一个人可以走得快，但一群人可以走得远。
+
+希望这些方法对你有帮助。记住，持续比完美更重要。`
+                    }
+                ];
+                localStorage.setItem('blogArticles', JSON.stringify(articles));
+            }
+            return articles;
+        }
+
+        // 渲染文章
+        function renderArticle() {
+            const articles = getArticles();
+            const article = articles.find(a => a.id === articleId);
+            
+            if (!article) {
+                document.body.innerHTML = '<div class="text-center py-20"><h1 class="text-2xl text-gray-600">文章不存在</h1><a href="index.html" class="text-indigo-600 mt-4 inline-block">返回首页</a></div>';
+                return;
+            }
+
+            // 标题
+            document.getElementById('article-title').textContent = article.title;
+            document.getElementById('article-date').textContent = article.date;
+            
+            // 标签
+            const tagsHtml = article.tags.map((tag, i) => {
+                const color = article.tagColors[i] || 'indigo';
+                return `<span class="bg-${color}-50 text-${color}-600 text-sm px-3 py-1 rounded-full">${tag}</span>`;
+            }).join('');
+            document.getElementById('article-tags').innerHTML = tagsHtml;
+            
+            // 阅读时间（按字数估算）
+            const wordCount = article.content.length;
+            const readTime = Math.max(1, Math.ceil(wordCount / 300));
+            document.getElementById('read-time').textContent = readTime;
+            
+            // 正文内容（简单解析格式）
+            let bodyHtml = article.content
+                .split('\n\n')
+                .map(para => {
+                    para = para.trim();
+                    if (!para) return '';
+                    
+                    // 引用块
+                    if (para.startsWith('> ')) {
+                        return `<blockquote>${para.substring(2)}</blockquote>`;
+                    }
+                    // 小标题
+                    if (para.startsWith('## ')) {
+                        return `<h2>${para.substring(3)}</h2>`;
+                    }
+                    // 列表
+                    if (para.startsWith('- ')) {
+                        const items = para.split('\n').map(line => {
+                            if (line.startsWith('- ')) return `<li>${line.substring(2)}</li>`;
+                            return line;
+                        }).join('');
+                        return `<ul>${items}</ul>`;
+                    }
+                    // 普通段落
+                    return `<p>${para}</p>`;
+                })
+                .join('');
+            
+            document.getElementById('article-body').innerHTML = bodyHtml;
+            
+            // 翻页导航
+            const currentIndex = articles.findIndex(a => a.id === articleId);
+            let navHtml = '';
+            
+            // 上一篇
+            if (currentIndex > 0) {
+                const prev = articles[currentIndex - 1];
+                navHtml += `<a href="post.html?id=${prev.id}" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    ${prev.title}
+                </a>`;
+            } else {
+                navHtml += `<span class="text-gray-400 cursor-not-allowed">← 已经是第一篇</span>`;
+            }
+            
+            // 下一篇
+            if (currentIndex < articles.length - 1) {
+                const next = articles[currentIndex + 1];
+                navHtml += `<a href="post.html?id=${next.id}" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition">
+                    ${next.title}
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>`;
+            } else {
+                navHtml += `<span class="text-gray-400 cursor-not-allowed">已经是最后一篇 →</span>`;
+            }
+            
+            document.getElementById('nav-buttons').innerHTML = navHtml;
+        }
+
+        renderArticle();
+    </script>
+
+</body>
+</html>

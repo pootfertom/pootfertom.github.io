@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding 初体验 - 我的博客</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #111827; }
+        .article-content p { margin-bottom: 1.5rem; line-height: 1.75; }
+        .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; font-style: italic; color: #4b5563; background: #eef2ff; padding: 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 2rem 0; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="text-2xl font-bold text-indigo-600">我的博客</a>
+            <a href="../index.html" class="text-gray-600 hover:text-indigo-600 transition">← 返回首页</a>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <article class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+            <header class="mb-8 border-b pb-6">
+                <div class="flex gap-2 mb-4">
+                    <span class="bg-purple-50 text-purple-600 text-sm px-3 py-1 rounded-full">技术</span>
+                    <span class="bg-indigo-50 text-indigo-600 text-sm px-3 py-1 rounded-full">编程</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Vibe Coding 初体验</h1>
+                <div class="flex items-center text-gray-500 text-sm">
+                    <span>2026-05-05</span>
+                    <span class="mx-2">·</span>
+                    <span>阅读时间 5 分钟</span>
+                </div>
+            </header>
+
+            <div class="article-content text-gray-700 leading-relaxed">
+                <p class="mb-6 text-lg">今天是我第一次尝试 Vibe Coding。说实话，在开始前我完全没有信心——我没有任何编程基础，连 HTML 是什么都只是模糊知道。</p>
+                
+                <h2>什么是 Vibe Coding？</h2>
+                <p>Vibe Coding（氛围编程）是一种全新的编程方式。核心理念是：<strong>你不需要精通代码，只需要清晰描述你想要什么，AI 就会帮你实现。</strong></p>
+                <p>就像和一个懂技术的朋友对话，你说"我想要一个博客，有导航栏、文章列表和关于我的页面"，然后对方就帮你做好了。只不过这个"朋友"是 AI。</p>
+
+                <h2>我的第一次尝试</h2>
+                <p>我打开了一个文本编辑器，对着 AI 说："我想做一个个人博客网页"。然后 AI 给了我一段代码，告诉我保存为 index.html，双击打开就能看到效果。</p>
+                <p>当我真的在浏览器里看到一个漂亮的博客页面时，那种成就感难以形容。更神奇的是，我一行代码都没写，只是描述了我的想法。</p>
+
+                <blockquote>"最好的工具是让你忘记工具本身的存在，只专注于创造。"</blockquote>
+
+                <h2>这改变了什么？</h2>
+                <p>以前我觉得编程是高门槛的技能，需要学习很多语法和概念。但 Vibe Coding 让我意识到，<strong>表达想法的能力比写代码的能力更重要</strong>。</p>
+                <p>当然，这并不意味着编程知识没有价值。了解基础会让你更好地与 AI 协作，更精准地描述需求。但入门门槛确实大大降低了。</p>
+
+                <h2>给新手的建议</h2>
+                <ul>
+                    <li>不要害怕描述不清楚，AI 会引导你</li>
+                    <li>从简单的想法开始，逐步增加功能</li>
+                    <li>保存好每次的代码，改坏了可以回退</li>
+                    <li>多尝试，多犯错，这是最好的学习方式</li>
+                </ul>
+
+                <p>如果你也在犹豫要不要尝试，我的建议是：现在就打开一个文本编辑器，描述你想要的东西。你可能会惊讶于自己能创造出什么。</p>
+            </div>
+
+            <footer class="mt-12 pt-6 border-t">
+                <div class="flex justify-between items-center">
+                    <a href="post-1.html" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        上一篇：我的第一篇博客文章
+                    </a>
+                    <a href="post-3.html" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition">
+                        下一篇：如何保持学习动力
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="mt-6 text-center">
+                    <a href="../index.html" class="text-gray-500 hover:text-indigo-600 transition text-sm">← 返回文章列表</a>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p> 2026 我的个人博客. 用 ❤️ 和 Vibe Coding 构建.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

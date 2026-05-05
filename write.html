@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>写文章 - 我的博客</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-indigo-600">我的博客</a>
+            <a href="index.html" class="text-gray-600 hover:text-indigo-600 transition">← 返回首页</a>
+        </div>
+    </nav>
+
+    <!-- 写文章表单 -->
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-2xl shadow-lg p-8 md:p-10">
+            <h2 class="text-3xl font-bold mb-8 text-gray-900">✍️ 写新文章</h2>
+            
+            <form id="article-form" class="space-y-6">
+                <!-- 标题 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">文章标题 *</label>
+                    <input type="text" id="title" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                        placeholder="给你的文章起个标题...">
+                </div>
+
+                <!-- 标签 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">标签（用逗号分隔）</label>
+                    <input type="text" id="tags"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                        placeholder="例如：技术, 生活, 随笔">
+                </div>
+
+                <!-- 摘要 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">文章摘要 *</label>
+                    <input type="text" id="summary" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                        placeholder="简短描述这篇文章的内容...">
+                </div>
+
+                <!-- 正文 -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">文章内容 *</label>
+                    <textarea id="content" required rows="12"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition resize-y font-mono text-sm"
+                        placeholder="在这里写下你的文章内容...
+
+格式说明：
+- 空一行 = 分段
+- 行首写 ## 标题 = 小标题
+- 行首写 - 内容 = 列表项
+- 行首写 > 内容 = 引用块"></textarea>
+                </div>
+
+                <!-- 按钮 -->
+                <div class="flex gap-4 pt-4">
+                    <button type="submit" 
+                        class="flex-1 bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition font-medium shadow-md">
+                        💾 导出文章文件
+                    </button>
+                    <a href="index.html" 
+                        class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg hover:bg-gray-300 transition font-medium text-center">
+                        取消
+                    </a>
+                </div>
+            </form>
+
+            <!-- 导出提示 -->
+            <div id="export-msg" class="hidden mt-6 p-4 bg-blue-50 text-blue-700 rounded-lg">
+                <p class="font-medium mb-2">📄 文章文件已生成！</p>
+                <p class="text-sm mb-3">请按以下步骤操作：</p>
+                <ol class="list-decimal list-inside text-sm space-y-1">
+                    <li>点击下方的下载按钮，保存 <code id="filename" class="bg-blue-100 px-1 rounded">post-4.html</code></li>
+                    <li>把下载的文件移动到 <code class="bg-blue-100 px-1 rounded">articles/</code> 文件夹</li>
+                    <li>在 <code class="bg-blue-100 px-1 rounded">index.html</code> 里添加这篇文章的卡片</li>
+                    <li>重新上传到 GitHub/Netlify</li>
+                </ol>
+                <a id="download-link" href="#" download="#" 
+                    class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
+                    ⬇️ 下载文章文件
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p> 2026 我的个人博客. 用 ❤️ 和 Vibe Coding 构建.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 可用的标签颜色
+        const tagColors = ['indigo', 'purple', 'green', 'orange', 'blue', 'red', 'pink', 'teal', 'yellow'];
+
+        document.getElementById('article-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const title = document.getElementById('title').value.trim();
+            const tagsInput = document.getElementById('tags').value.trim();
+            const summary = document.getElementById('summary').value.trim();
+            const content = document.getElementById('content').value.trim();
+            
+            // 处理标签
+            const tags = tagsInput ? tagsInput.split(/[,，]/).map(t => t.trim()).filter(t => t) : ['随笔'];
+            
+            // 生成文件名（用文章标题的拼音或英文，这里简化用序号）
+            const nextId = 4; // 假设前面有3篇，实际使用时要根据已有文件调整
+            const filename = `post-${nextId}.html`;
+            
+            // 生成标签 HTML
+            const tagsHtml = tags.map((tag, i) => {
+                const color = tagColors[i % tagColors.length];
+                return `<span class="bg-${color}-50 text-${color}-600 text-sm px-3 py-1 rounded-full">${tag}</span>`;
+            }).join('');
+            
+            const tagsListHtml = tags.map((tag, i) => {
+                const color = tagColors[i % tagColors.length];
+                return `<span class="bg-${color}-50 text-${color}-600 text-xs px-3 py-1 rounded-full">${tag}</span>`;
+            }).join('');
+            
+            // 计算阅读时间
+            const wordCount = content.length;
+            const readTime = Math.max(1, Math.ceil(wordCount / 300));
+            
+            // 获取当前日期
+            const date = new Date().toISOString().split('T')[0];
+            
+            // 处理正文格式（简单转换）
+            const bodyHtml = content
+                .split('\n\n')
+                .map(para => {
+                    para = para.trim();
+                    if (!para) return '';
+                    if (para.startsWith('> ')) {
+                        return `<blockquote>${para.substring(2)}</blockquote>`;
+                    }
+                    if (para.startsWith('## ')) {
+                        return `<h2>${para.substring(3)}</h2>`;
+                    }
+                    if (para.startsWith('- ')) {
+                        const items = para.split('\n').filter(l => l.startsWith('- ')).map(l => `<li>${l.substring(2)}</li>`).join('');
+                        return `<ul>${items}</ul>`;
+                    }
+                    return `<p>${para.replace(/\n/g, '<br>')}</p>`;
+                })
+                .join('');
+            
+            // 生成完整的 HTML 文件内容
+            const htmlContent = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title} - 我的博客</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <style>
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #111827; }
+        .article-content p { margin-bottom: 1.5rem; line-height: 1.75; }
+        .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .article-content blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; font-style: italic; color: #4b5563; background: #eef2ff; padding: 1rem; border-radius: 0 0.5rem 0.5rem 0; margin: 2rem 0; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="text-2xl font-bold text-indigo-600">我的博客</a>
+            <a href="../index.html" class="text-gray-600 hover:text-indigo-600 transition">← 返回首页</a>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+        <article class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+            <header class="mb-8 border-b pb-6">
+                <div class="flex gap-2 mb-4">
+                    ${tagsHtml}
+                </div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">${title}</h1>
+                <div class="flex items-center text-gray-500 text-sm">
+                    <span>${date}</span>
+                    <span class="mx-2">·</span>
+                    <span>阅读时间 ${readTime} 分钟</span>
+                </div>
+            </header>
+
+            <div class="article-content text-gray-700 leading-relaxed">
+                ${bodyHtml}
+            </div>
+
+            <footer class="mt-12 pt-6 border-t">
+                <div class="flex justify-between items-center">
+                    <a href="#" class="inline-flex items-center text-gray-400 cursor-not-allowed">← 上一篇</a>
+                    <a href="#" class="inline-flex items-center text-gray-400 cursor-not-allowed">下一篇 →</a>
+                </div>
+                <div class="mt-6 text-center">
+                    <a href="../index.html" class="text-gray-500 hover:text-indigo-600 transition text-sm">← 返回文章列表</a>
+                </div>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p> 2026 我的个人博客. 用 ❤️ 和 Vibe Coding 构建.</p>
+        </div>
+    </footer>
+
+</body>
+</html>`;
+            
+            // 创建下载链接
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            
+            const downloadLink = document.getElementById('download-link');
+            downloadLink.href = url;
+            downloadLink.download = filename;
+            
+            document.getElementById('filename').textContent = filename;
+            document.getElementById('export-msg').classList.remove('hidden');
+            
+            // 同时显示要在 index.html 添加的卡片代码（方便复制）
+            const indexCard = `<article class="bg-white rounded-xl shadow-md p-6 mb-6 hover:shadow-lg transition cursor-pointer" onclick="window.location.href='articles/${filename}'">
+    <div class="flex justify-between items-start mb-2">
+        <h4 class="text-xl font-semibold text-indigo-600">${title}</h4>
+        <span class="text-sm text-gray-400">${date}</span>
+    </div>
+    <p class="text-gray-600 mb-4">${summary}</p>
+    <div class="flex gap-2">
+        ${tagsListHtml}
+    </div>
+</article>`;
+            
+            console.log('=== 复制以下代码到 index.html 的文章列表区域 ===');
+            console.log(indexCard);
+        });
+    </script>
+
+</body>
+</html>
